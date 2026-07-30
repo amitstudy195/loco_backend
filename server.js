@@ -17,11 +17,11 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use("/api/twitch", require("./routes/twitchRoutes.js"));
+app.use("/api/loco", require("./routes/locoRoutes.js"));
 
 // Home Route
 app.get("/", (req, res) => {
-    res.send("Twitch Live Streaming API Running...");
+    res.send("Loco Live Streaming API Running...");
 });
 
 // Create HTTP Server

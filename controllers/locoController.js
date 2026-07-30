@@ -1,7 +1,7 @@
-const Twitch = require("../models/Twitch.js");
+const Loco = require("../models/Loco.js");
 
 // Save Stream Key
-const connectTwitch = async (req, res) => {
+const connectLoco = async (req, res) => {
 
     try {
 
@@ -14,14 +14,14 @@ const connectTwitch = async (req, res) => {
             });
         }
 
-        const twitch = await Twitch.create({
+        const loco = await Loco.create({
             streamKey
         });
 
         res.status(201).json({
             success: true,
-            message: "Twitch Connected",
-            data: twitch
+            message: "Loco Connected",
+            data: loco
         });
 
     } catch (error) {
@@ -36,11 +36,11 @@ const connectTwitch = async (req, res) => {
 };
 
 // Get All Stream Keys
-const getTwitch = async (req, res) => {
+const getLoco = async (req, res) => {
 
     try {
 
-        const data = await Twitch.find();
+        const data = await Loco.find();
 
         res.json({
             success: true,
@@ -59,11 +59,11 @@ const getTwitch = async (req, res) => {
 };
 
 // Delete Stream Key
-const deleteTwitch = async (req, res) => {
+const deleteLoco = async (req, res) => {
 
     try {
 
-        await Twitch.findByIdAndDelete(req.params.id);
+        await Loco.findByIdAndDelete(req.params.id);
 
         res.json({
             success: true,
@@ -82,7 +82,7 @@ const deleteTwitch = async (req, res) => {
 };
 
 module.exports = {
-    connectTwitch,
-    getTwitch,
-    deleteTwitch
+    connectLoco,
+    getLoco,
+    deleteLoco
 };

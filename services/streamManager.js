@@ -5,7 +5,10 @@ const {
 } = require("./ffmpegService.js");
 
 let isStreaming = false;
+
 let currentStreamKey = null;
+
+let currentRtmpUrl = null;
 
 // Start Stream
 const startStream = (streamKey) => {
@@ -18,13 +21,15 @@ const startStream = (streamKey) => {
 
     }
 
+    currentRtmpUrl = rtmpUrl;
+
     currentStreamKey = streamKey;
 
-    startFFmpeg(streamKey);
+    startFFmpeg(rtmpUrl, streamKey);
 
     isStreaming = true;
 
-    console.log("✅ Twitch Live Started");
+    console.log("✅ Loco Live Started");
 
 };
 
@@ -56,7 +61,9 @@ const stopStream = () => {
 
     currentStreamKey = null;
 
-    console.log("🛑 Twitch Live Stopped");
+    currentRtmpUrl = null;
+
+    console.log("🛑 Loco Live Stopped");
 
 };
 

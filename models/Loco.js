@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const twitchSchema = new mongoose.Schema(
+const locoSchema = new mongoose.Schema(
     {
         streamKey: {
             type: String,
@@ -12,4 +12,4 @@ const twitchSchema = new mongoose.Schema(
     }
 );
 
-module.exports = mongoose.model("Twitch", twitchSchema);
+module.exports = mongoose.model("Loco", locoSchema);

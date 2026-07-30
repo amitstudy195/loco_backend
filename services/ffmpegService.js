@@ -13,8 +13,9 @@ const startFFmpeg = (streamKey) => {
 
     }
 
-    // Twitch RTMP URL
-    const rtmpUrl = `rtmp://live.twitch.tv/app/${streamKey}`;
+    // Final RTMP Destination
+    const outputUrl =
+`rtmps://a005fc16e50c.global-contribute.live-video.net:443/app/${streamKey}`;
 
     ffmpegProcess = spawn("ffmpeg", [
 
@@ -47,7 +48,7 @@ const startFFmpeg = (streamKey) => {
         "-f",
         "flv",
 
-        rtmpUrl
+        outputUrl
 
     ]);
 
@@ -58,7 +59,7 @@ const startFFmpeg = (streamKey) => {
 
     });
 
-    // Handle stdin Errors
+    // stdin Error
     ffmpegProcess.stdin.on("error", (err) => {
 
         if (err.code !== "EOF" && err.code !== "EPIPE") {

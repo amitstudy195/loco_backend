@@ -10,18 +10,18 @@ let wss;
 
 const initSocketServer = (server) => {
 
-    // WebSocket Server Create
+    // Create WebSocket Server
     wss = new WebSocket.Server({ server });
 
-    // Browser Connect
+    // Browser Connected
     wss.on("connection", (ws) => {
 
         console.log("✅ Browser Connected");
 
-        // Browser se Data Receive
+        // Receive Data From Browser
         ws.on("message", (data, isBinary) => {
 
-            // Video Chunk
+            // Video Chunks
             if (isBinary) {
 
                 receiveChunk(data);
@@ -31,7 +31,7 @@ const initSocketServer = (server) => {
                 return;
             }
 
-            // JSON Data
+            // JSON Messages
             try {
 
                 const message = JSON.parse(data.toString());
@@ -40,7 +40,7 @@ const initSocketServer = (server) => {
 
                     case "START":
 
-                        console.log("🚀 Start Streaming");
+                        console.log("🚀 Start Loco Streaming");
 
                         startStream(message.streamKey);
 
@@ -48,7 +48,7 @@ const initSocketServer = (server) => {
 
                     case "STOP":
 
-                        console.log("🛑 Stop Streaming");
+                        console.log("🛑 Stop Loco Streaming");
 
                         stopStream();
 
